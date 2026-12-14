@@ -1,8 +1,4 @@
-"""Gateway Flask: traduz HTTP/JSON do navegador em chamadas gRPC.
-
-O navegador NÃO precisa conhecer Protobuf: ele usa fetch('api/...').
-Apenas o gateway conhece o Stub gerado. A lógica sensível fica no serviço gRPC.
-"""
+#Gateway Flask: traduz HTTP/JSON do navegador em chamadas gRPC.
 import os
 import secrets
 from functools import wraps

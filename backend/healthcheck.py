@@ -1,4 +1,4 @@
-"""Health check do Docker: só considera o gRPC pronto após abrir o canal."""
+
 import os
 import grpc
 

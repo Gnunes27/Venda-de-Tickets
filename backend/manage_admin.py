@@ -1,4 +1,4 @@
-"""Utilitário para criar um administrador SEM deixar senhas no código-fonte."""
+
 import argparse
 import getpass
 import uuid
