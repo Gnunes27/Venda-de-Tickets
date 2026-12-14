@@ -58,7 +58,7 @@ def test_auth_csrf_saldo_inicial_e_fluxo_completo(client):
     assert account['balance_cents']==3000 and 'aid' not in account
     assert client.get('/api/admin/stats').status_code==403
     assert client.post('/api/wallet/topup',headers=csrf(client),json={'amount_cents':3000}).status_code in (404,405)
-    date=next(day['date'] for day in client.get('/api/dias').json['dias'] if day['available'])
+    date=next(day['date'] for day in client.get('/api/days').json['days'] if day['available'])
     paid=client.post('/api/tickets/buy',json={'date':date},headers=csrf(client))
     assert paid.status_code==201
     assert paid.json['balance_cents']==2500
@@ -77,7 +77,7 @@ def test_checkout_lote_de_tickets(client):
         'matricula':'CARRINHO22','password':'senha123456'}).status_code==201
     assert client.post('/api/login',headers=csrf(client),json={
         'identifier':'CARRINHO22','password':'senha123456'}).status_code==200
-    days=[d['date'] for d in client.get('/api/dias').json['dias'] if d['available']][:3]
+    days=[d['date'] for d in client.get('/api/days').json['days'] if d['available']][:3]
     result=client.post('/api/tickets/checkout',headers=csrf(client),json={'dates':days})
     assert result.status_code==201
     assert len(result.json['tickets'])==3
@@ -95,7 +95,7 @@ def test_cancelamento_exige_confirmacao_e_funciona_sem_js(client):
         'matricula':'CONFIRMA01','password':'senha123456'}).status_code==201
     assert client.post('/api/login',headers=headers,json={
         'identifier':'CONFIRMA01','password':'senha123456'}).status_code==200
-    dia=next(d['date'] for d in client.get('/api/dias').json['dias'] if d['available'])
+    dia=next(d['date'] for d in client.get('/api/days').json['days'] if d['available'])
     ticket=client.post('/api/tickets/buy',headers=csrf(client),json={'date':dia}).json['ticket']['id']
     # JSON sem confirmação não pode cancelar nem liberar a vaga.
     assert client.post(f'/api/tickets/{ticket}/cancel',headers=csrf(client),json={}).status_code==400
@@ -122,7 +122,7 @@ def test_cadastro_novo_sem_matricula_e_datas_semana(client):
     }).status_code == 200
     perfil = client.get('/api/overview').json
     assert perfil['user']['matricula'].startswith('WEB-')
-    calendario = client.get('/api/dias').json
+    calendario = client.get('/api/days').json
     assert len(calendario['menu_week_start']) == 10
     assert len(calendario['today']) == 10
     assert client.get('/tela_inicial.html').status_code == 200
@@ -155,8 +155,8 @@ def test_aluno_nunca_recebe_painel_admin_mesmo_com_sessao_antiga(client):
     assert client.get('/').headers['Location'].endswith('/tela_inicial.html')
     assert client.get('/admin.html').headers['Location'].endswith('/tela_inicial.html')
     assert client.get('/api/admin/stats').status_code == 403
-    assert client.get('/api/admin/dias').status_code == 403
-    assert client.put('/api/admin/dias/2026-12-14', headers=csrf(client),
+    assert client.get('/api/admin/days').status_code == 403
+    assert client.put('/api/admin/days/2026-12-14', headers=csrf(client),
                       json={}).status_code == 403
 
     # Simula cookie antigo contendo papel ADMIN; o banco continua sendo a autoridade.

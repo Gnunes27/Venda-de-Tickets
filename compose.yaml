@@ -20,10 +20,16 @@ services:
     command: waitress-serve --host=0.0.0.0 --port=8080 --threads=8 backend.http_gateway:app
     environment:
       GRPC_TARGET: grpc:50051
-      FLASK_SECRET_KEY: ${FLASK_SECRET_KEY:?Crie o .env com uma chave aleatória forte}
-      COOKIE_SECURE: ${COOKIE_SECURE:-0}
+      FLASK_SECRET_KEY: ${FLASK_SECRET_KEY:?Execute ./iniciar.sh para gerar a chave de sessão}
+      COOKIE_SECURE: "0"
     # Porta local para abrir o sistema sem proxy reverso.
     ports: ["127.0.0.1:8080:8080"]
+    healthcheck:
+      test: ["CMD", "python", "-m", "backend.web_healthcheck"]
+      interval: 10s
+      timeout: 5s
+      retries: 8
+      start_period: 30s
     depends_on:
       grpc: {condition: service_healthy}
     restart: unless-stopped

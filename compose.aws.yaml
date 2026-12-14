@@ -22,11 +22,17 @@ services:
     command: waitress-serve --host=0.0.0.0 --port=8080 --threads=8 backend.http_gateway:app
     environment:
       GRPC_TARGET: grpc:50051
-      FLASK_SECRET_KEY: ${FLASK_SECRET_KEY:?Crie .env com uma chave forte}
+      FLASK_SECRET_KEY: ${FLASK_SECRET_KEY:?Execute ./iniciar.sh --aws para gerar a chave de sessão}
       COOKIE_SECURE: "1"
       SESSION_COOKIE_PATH: /refeitorio
     ports:
       - "127.0.0.1:18080:8080"
+    healthcheck:
+      test: ["CMD", "python", "-m", "backend.web_healthcheck"]
+      interval: 10s
+      timeout: 5s
+      retries: 8
+      start_period: 30s
     depends_on:
       grpc:
         condition: service_healthy
