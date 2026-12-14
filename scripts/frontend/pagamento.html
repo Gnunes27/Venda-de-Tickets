@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Pagamento | Venda de Tickets - IFNMG</title>
+  <link rel="stylesheet" href="css/pagamento-base.css">
+  <link rel="stylesheet" href="css/pagamento.css">
+  <script src="js/api.js" defer></script>
+  <script src="js/pagamento.js" defer></script>
+</head>
+<body>
+  <header class="topbar"><div class="top-inner">
+    <a class="brand" href="tela_inicial.html" aria-label="Voltar ao início"><img src="images/logo-ifnmg.png" alt="Logotipo do IFNMG" class="brand-logo"><span><span class="brand-title">Venda de Tickets - IFNMG</span></span></a>
+    <nav class="nav" aria-label="Navegação"><div class="wallet-mini"><strong id="header-balance">R$ 0,00</strong></div><a class="nav-button link-button" href="tela_inicial.html">Voltar ao início</a></nav>
+  </div></header>
+  <main class="payment-wrap">
+    <section class="panel pagamento-unico" aria-labelledby="methods-title">
+      <div class="panel-head"><h1 id="methods-title">Forma de pagamento</h1></div>
+      <div class="panel-body">
+        <button class="payment-method selected" id="method-wallet" type="button" aria-pressed="true">
+          <span class="method-text"><strong>Saldo disponível</strong> <span id="available-balance">R$ 0,00</span></span>
+          <span class="method-choice" aria-hidden="true"></span>
+        </button>
+        <button class="payment-method" id="method-pix" type="button" aria-pressed="false">
+          <span class="method-text"><strong>Pix</strong></span>
+          <span class="method-choice" aria-hidden="true"></span>
+        </button>
+        <button class="payment-method" id="method-card" type="button" aria-pressed="false">
+          <span class="method-text"><strong>Cartão</strong></span>
+          <span class="method-choice" aria-hidden="true"></span>
+        </button>
+        <div class="payment-total"><span>Total</span><strong id="order-total">R$ 0,00</strong></div>
+        <p class="payment-feedback" id="payment-feedback" role="status" aria-live="polite"></p>
+        <button class="buy" id="confirm-payment" type="button">Confirmar</button>
+        <a class="back-link" href="tela_inicial.html">Voltar</a>
+      </div>
+    </section>
+  </main>
+  <dialog id="result-dialog" class="result-dialog" aria-labelledby="result-title"><div class="result-body"><div class="success-symbol">✓</div><h2 id="result-title">Pedido confirmado!</h2><p id="result-text">Seus tickets foram reservados.</p><a href="tela_inicial.html" class="result-button">Voltar ao início</a></div></dialog>
+</body>
+</html>

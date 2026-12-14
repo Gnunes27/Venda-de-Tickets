@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Início | Venda de Tickets - IFNMG</title>
+  <link rel="stylesheet" href="css/inicio.css">
+  <script src="js/api.js" defer></script><script src="js/inicio.js" defer></script>
+</head>
+<body class="home-page">
+<header class="topbar">
+  <div class="top-inner">
+    <a href="inicio.html" class="brand" aria-label="Ir para a página inicial">
+      <img class="brand-logo" src="images/logo-ifnmg.png" alt="IFNMG Câmpus Januária">
+      <span class="brand-text">Venda de Tickets - IFNMG</span>
+    </a>
+    <nav class="nav" aria-label="Navegação principal">
+      <span class="user">Aluno: <strong id="student-name">Carregando</strong></span>
+      <span class="wallet-mini">Saldo: <strong id="header-balance">R$ 0,00</strong></span>
+      <button class="nav-button" type="button" id="my-tickets" aria-haspopup="dialog" aria-controls="tickets-dialog">Meus tickets <span id="tickets-count"></span></button>
+      <button class="nav-button" type="button" id="go-cart">Carrinho <span id="cart-nav-count">(0)</span></button>
+      <button class="nav-button exit" type="button" id="logout">Sair</button>
+    </nav>
+  </div>
+</header>
+<main class="home-layout">
+  <section class="card menu-panel" aria-labelledby="menu-title">
+    <div class="section-heading blue-heading"><h1 id="menu-title">Cardápio</h1><span id="today-label" class="day-label">Almoço</span></div>
+    <div class="menu-content">
+      <img id="menu-photo" class="menu-photo" src="images/prato-ilustrativo.jpg" alt="Prato de almoço com arroz, feijão, carne e salada">
+      <h2>Refeição completa <span class="lunch-time" id="lunch-time">Almoço</span></h2>
+      <p class="menu-selected" id="menu-caption">Consulte os cardápios desta semana e das próximas datas.</p>
+      <div id="menu-days" class="menu-days" aria-label="Consultar cardápio de outros dias"></div>
+      <dl id="menu-items" class="menu-items"></dl>
+      <div class="price-tag">Valor: <strong id="menu-price">R$ 5,00</strong></div>
+    </div>
+  </section>
+  <div class="right-stack">
+    <section class="card purchase-panel" aria-labelledby="buy-title">
+      <div class="section-heading purple-heading"><h2 id="buy-title">Comprar</h2></div>
+      <div class="purchase-content">
+        <details class="days-dropdown" id="days-dropdown">
+          <summary id="days-dropdown-label">Selecione os dias e a quantidade</summary>
+          <div id="week-list" class="week-list" aria-label="Dias para adicionar ao carrinho"></div>
+        </details>
+        <button class="main-purchase" id="go-to-cart" type="button" disabled>Ir ao carrinho</button>
+        <p class="status-message" id="buy-message" role="status" aria-live="polite"></p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<!-- Janela azul: lista os tickets da conta sem navegar para outra página. -->
+<dialog class="ui-dialog tickets-dialog" id="tickets-dialog" aria-labelledby="tickets-dialog-title">
+  <div class="tickets-modal-head">
+    <div>
+      <h2 id="tickets-dialog-title">Meus tickets</h2>
+      <p>Consulte suas refeições e devolva tickets disponíveis.</p>
+    </div>
+    <button class="modal-close" type="button" id="close-tickets" aria-label="Fechar meus tickets">Fechar</button>
+  </div>
+  <div class="tickets-modal-body">
+    <p class="tickets-feedback" id="tickets-feedback" role="status" aria-live="polite"></p>
+    <div class="tickets-modal-list" id="tickets-modal-list" aria-label="Lista dos meus tickets">
+      <p>Carregando tickets...</p>
+    </div>
+  </div>
+</dialog>
+
+<!-- Confirmação de devolução: somente um POST confirmado pode cancelar um ticket.
+     O link de cada ticket também aponta para a confirmação HTML do Flask,
+     permitindo cancelar mesmo se o JavaScript estiver indisponível. -->
+<dialog class="ui-dialog confirm-dialog" id="cancel-dialog" aria-labelledby="cancel-dialog-title" aria-describedby="cancel-dialog-text">
+  <div class="confirm-modal-content">
+    <h2 id="cancel-dialog-title">Devolver ticket</h2>
+    <p id="cancel-dialog-text">Tem certeza que deseja cancelar este ticket?</p>
+    <p id="cancel-date" class="confirm-date"></p>
+    <p class="confirm-feedback" id="cancel-error" role="alert"></p>
+    <div class="confirm-actions">
+      <button type="button" class="neutral-button" id="cancel-back">Voltar</button>
+      <button type="button" class="blue-button" id="cancel-accept">Confirmar devolução</button>
+    </div>
+  </div>
+</dialog>
+
+<!-- Aviso vermelho feito em HTML: substitui window.confirm e window.alert. -->
+<dialog class="ui-dialog logout-dialog" id="logout-dialog" aria-labelledby="logout-dialog-title" aria-describedby="logout-dialog-text">
+  <div class="logout-modal-head"><h2 id="logout-dialog-title">Deseja sair?</h2></div>
+  <div class="logout-modal-body">
+    <p id="logout-dialog-text">Você está prestes a sair da sua conta.</p>
+    <p class="logout-error" id="logout-error" role="alert"></p>
+    <div class="logout-actions">
+      <button type="button" class="neutral-button" id="logout-back">Voltar</button>
+      <button type="button" class="logout-confirm" id="logout-accept">Sair da conta</button>
+    </div>
+  </div>
+</dialog>
+</body>
+</html>

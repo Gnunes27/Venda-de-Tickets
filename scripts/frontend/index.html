@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Venda de Tickets - IFNMG</title>
+  <link rel="stylesheet" href="css/index.css">
+  <script src="js/api.js" defer></script>
+  <script src="js/index.js" defer></script>
+</head>
+<body>
+  <main class="page">
+    <section class="left" aria-label="Apresentação do sistema">
+      <div class="brand"><img src="images/logo-ifnmg.png" alt="Instituto Federal do Norte de Minas Gerais, Câmpus Januária"></div>
+      <h1 class="hero-title">Venda de Tickets - IFNMG</h1>
+      </section>
+    <section class="right" aria-label="Acesso ao sistema">
+      <div class="card">
+        
+        <div class="tabs" role="tablist" aria-label="Escolha a operação">
+          <button class="tab-btn active" id="btn-login" type="button" role="tab" aria-selected="true" aria-controls="panel-login">Entrar</button>
+          <button class="tab-btn" id="btn-register" type="button" role="tab" aria-selected="false" aria-controls="panel-register">Criar conta</button>
+        </div>
+        <div class="form-area">
+          <section class="form-panel active" id="panel-login" role="tabpanel" aria-labelledby="btn-login">
+            <h2>Entrar na sua conta</h2>
+            <form id="login-form">
+              <div class="field"><label for="login-email">E-mail ou Matrícula</label><input type="text" id="login-email" placeholder="Digite seu e-mail ou matrícula" autocomplete="username" required></div>
+              <div class="field"><label for="login-password">Senha</label><input type="password" id="login-password" placeholder="Digite sua senha" autocomplete="current-password" required></div>
+              <button class="btn" type="submit">Entrar</button>
+              <p class="feedback" id="login-feedback" role="status"></p>
+            </form>
+            <div class="bottom-text">Ainda não tem uma conta?<button type="button" id="switch-register">Criar conta</button></div>
+          </section>
+          <section class="form-panel" id="panel-register" role="tabpanel" aria-labelledby="btn-register" hidden>
+            <h2>Criar conta</h2>
+            <form id="register-form">
+              <div class="field"><label for="register-name">Nome completo</label><input type="text" id="register-name" placeholder="Digite seu nome completo" autocomplete="name" required></div>
+              <div class="field"><label for="register-email">E-mail</label><input type="email" id="register-email" placeholder="Digite seu e-mail" autocomplete="email" required></div>
+              <div class="field"><label for="register-password">Senha</label><input type="password" id="register-password" placeholder="Crie uma senha" autocomplete="new-password" minlength="8" required></div>
+              <div class="field"><label for="register-password2">Confirmar senha</label><input type="password" id="register-password2" placeholder="Confirme sua senha" autocomplete="new-password" minlength="8" required></div>
+              <button class="btn" type="submit">Criar conta</button>
+              <p class="feedback" id="register-feedback" role="status"></p>
+            </form>
+            <div class="bottom-text">Já possui uma conta?<button type="button" id="switch-login">Entrar</button></div>
+          </section>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Mensagem apresentada após cadastro bem-sucedido. -->
+  <dialog id="welcome-dialog" class="welcome-dialog" aria-labelledby="welcome-title">
+    <div class="welcome-inner">
+      <div class="welcome-icon" aria-hidden="true">🎉</div>
+      <h2 id="welcome-title">Bem-vindo(a), <span id="welcome-name">aluno</span>!</h2>
+      <p>Sua conta foi criada com sucesso.</p>
+      <p class="welcome-note">Você recebeu <strong>R$ 30,00</strong> de saldo inicial para adquirir seus tickets.</p>
+      <button class="btn" type="button" id="welcome-close">Ir para o login</button>
+    </div>
+  </dialog>
+</body>
+</html>

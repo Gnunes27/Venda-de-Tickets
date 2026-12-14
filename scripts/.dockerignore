@@ -1,0 +1,10 @@
+.git
+.env
+backend/contracts/*_pb2.py
+backend/contracts/*_pb2_grpc.py
+__pycache__/
+.pytest_cache/
+.venv/
+data/
+*.sqlite3
+*.db

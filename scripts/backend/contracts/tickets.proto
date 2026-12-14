@@ -1,0 +1,100 @@
+syntax = "proto3";
+package ifnmg;
+
+// Este contrato define *como* Flask e gRPC conversam; não contém regras de negócio.
+service TicketsService {
+  rpc Register (RegisterRequest) returns (AuthResult);
+  rpc Login (LoginRequest) returns (AuthResult);
+  rpc Overview (UserRequest) returns (OverviewResult);
+  rpc ListDays (UserRequest) returns (DaysResult);
+  rpc MyTickets (UserRequest) returns (TicketsResult);
+  rpc Buy (BuyRequest) returns (BuyResult);
+  rpc BuyCart (BuyCartRequest) returns (BuyCartResult);
+  rpc Cancel (CancelRequest) returns (BalanceResult);
+  rpc UpdateDay (UpdateDayRequest) returns (Day);
+  rpc AdminStats (UserRequest) returns (StatsResult);
+  rpc AdminDays (UserRequest) returns (DaysResult);
+  rpc UseTicket (UseTicketRequest) returns (Ticket);
+}
+
+message UserRequest { int64 user_id = 1; }
+message User {
+  int64 id = 1;
+  string name = 2;
+  string email = 3;
+  string matricula = 4;
+  string role = 5;
+}
+message RegisterRequest {
+  string name = 1; string email = 2; string matricula = 3; string password = 4;
+}
+message LoginRequest { string identifier = 1; string password = 2; }
+message AuthResult { User user = 1; }
+message OverviewResult {
+  User user = 1;
+  int64 balance_cents = 2;
+  reserved 3;  // era 'aid' (bônus de inauguração, removido)
+  int32 active_tickets = 4;
+  int64 price_cents = 5;
+}
+message Day {
+  string date = 1;
+  string principal = 2;
+  string acompanhamento = 3;
+  string salada = 4;
+  string sobremesa = 5;
+  string lunch_time = 6;
+  int32 capacity = 7;
+  int32 occupied = 8;
+  int32 remaining = 9;
+  bool enabled = 10;
+  bool available = 11;
+  string reason = 12;
+  bool published = 13;
+  string suco = 14;
+}
+message DaysResult { repeated Day days = 1; }
+message Ticket {
+  int64 id = 1;
+  string date = 2;
+  string status = 3;
+  int64 price_cents = 4;
+  string created_at = 5;
+  string original_date = 6;
+  int32 rescheduled_count = 7;
+  string cancel_reason = 8;
+}
+message TicketsResult { repeated Ticket tickets = 1; }
+message BalanceResult { int64 balance_cents = 1; string message = 2; }
+message BuyRequest { int64 user_id = 1; string date = 2; }
+message BuyResult { Ticket ticket = 1; int64 balance_cents = 2; }
+// Compra vários dias em uma única operação: ou todos são confirmados, ou nenhum.
+message BuyCartRequest {
+  int64 user_id = 1;
+  repeated string dates = 2;
+}
+message BuyCartResult {
+  repeated Ticket tickets = 1;
+  int64 balance_cents = 2;
+}
+message CancelRequest { int64 user_id = 1; int64 ticket_id = 2; }
+// Apenas um administrador pode registrar a utilização do ticket, no dia válido.
+message UseTicketRequest { int64 user_id = 1; int64 ticket_id = 2; }
+message UpdateDayRequest {
+  int64 user_id = 1;
+  string date = 2;
+  string principal = 3;
+  string acompanhamento = 4;
+  string salada = 5;
+  string sobremesa = 6;
+  string lunch_time = 7;
+  int32 capacity = 8;
+  bool enabled = 9;
+}
+message StatsResult {
+  int32 users = 1;
+  int32 tickets_active = 2;
+  int32 tickets_used = 3;
+  int32 tickets_cancelled = 4;
+  reserved 5;  // campo retirado: recargas manuais não são permitidas
+}

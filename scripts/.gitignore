@@ -1,0 +1,11 @@
+.env
+backend/contracts/*_pb2.py
+backend/contracts/*_pb2_grpc.py
+.venv/
+__pycache__/
+.pytest_cache/
+data/
+*.db
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
