@@ -1,0 +1,38 @@
+# Configuração para a AWS: Flask acessível somente no próprio host EC2.
+# O Nginx instalado na EC2 encaminha /refeitorio/ à porta local 18080.
+services:
+  grpc:
+    build: .
+    command: python -m backend.grpc_server
+    environment:
+      DB_PATH: /data/tickets.sqlite3
+      GRPC_PORT: "50051"
+    volumes:
+      - tickets_data:/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-m", "backend.healthcheck"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+      start_period: 75s
+    networks: [internal]
+  web:
+    build: .
+    command: waitress-serve --host=0.0.0.0 --port=8080 --threads=8 backend.http_gateway:app
+    environment:
+      GRPC_TARGET: grpc:50051
+      FLASK_SECRET_KEY: ${FLASK_SECRET_KEY:?Crie .env com uma chave forte}
+      COOKIE_SECURE: "1"
+      SESSION_COOKIE_PATH: /refeitorio
+    ports:
+      - "127.0.0.1:18080:8080"
+    depends_on:
+      grpc:
+        condition: service_healthy
+    restart: unless-stopped
+    networks: [internal]
+volumes:
+  tickets_data:
+networks:
+  internal:

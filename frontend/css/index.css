@@ -1,0 +1,46 @@
+/* Tela de acesso: azul-escuro como cor institucional da interface.
+   A logo do IFNMG mantém suas cores originais. */
+:root { --azul:#234b78; --azul-escuro:#183958; --azul-claro:#eaf1f8;
+  --texto:#1c2733; --borda:#d4dee8; --sombra:0 20px 54px #0b213555; }
+*{box-sizing:border-box}
+html{font-family:Inter,system-ui,-apple-system,'Segoe UI',Arial,sans-serif}
+body{min-height:100dvh;margin:0;color:white;background:
+  linear-gradient(#0b1c33aa,#0b1c33aa),url('../images/refeitorio.jpg') center/cover fixed no-repeat}
+button,input{font:inherit}button{cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid #678ab3;outline-offset:2px}
+.page{max-width:1460px;min-height:100dvh;margin:auto;padding:clamp(18px,4vw,60px);
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(28px,5vw,80px)}
+.left,.right{min-width:0}
+.left{display:flex;flex-direction:column;gap:22px;align-items:flex-start}
+.brand img{width:clamp(110px,13vw,166px);height:auto;max-height:190px;object-fit:contain;
+  background:#fff;border-radius:16px;padding:9px;box-shadow:0 5px 24px #09182f42}
+.hero-title{font-size:clamp(2rem,4vw,3.5rem);letter-spacing:-.04em;line-height:1.1;margin:0;max-width:600px}
+.right{width:100%}.card{background:#fff;color:var(--texto);border:1px solid #dde4ef;border-radius:22px;
+  box-shadow:var(--sombra);max-width:650px;margin-left:auto;overflow:hidden}
+.tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:20px 22px 0}
+.tab-btn{background:var(--azul-claro);color:var(--azul-escuro);border:0;padding:17px 12px;
+  font-weight:800;font-size:1.1rem}
+.tab-btn:first-child{border-radius:12px 0 0 0}.tab-btn:last-child{border-radius:0 12px 0 0}
+.tab-btn.active{background:var(--azul);color:#fff}
+.form-area{padding:clamp(18px,3vw,34px)}.form-panel[hidden]{display:none!important}
+.form-panel h2{color:var(--azul-escuro);text-align:center;font-size:clamp(1.5rem,2vw,2rem);margin:0 0 26px}
+.field{margin-bottom:17px}.field label{display:block;margin:0 0 7px;font-size:.95rem;font-weight:750}
+.field input{width:100%;padding:14px 16px;border-radius:10px;border:1px solid var(--borda);min-width:0;background:#fff;color:var(--texto)}
+.field input:focus{outline:none;border-color:var(--azul);box-shadow:0 0 0 3px #234b7822}
+.btn{width:100%;background:var(--azul);color:#fff;padding:15px 18px;border-radius:10px;border:0;
+  font-weight:800;font-size:1.07rem;transition:background .15s}
+.btn:hover{background:var(--azul-escuro)}.btn:disabled{opacity:.6;cursor:wait}
+.feedback{min-height:1.2em;margin:10px 0 0;color:#843141;font-size:.9rem}
+.bottom-text{border-top:1px solid #e2e6ea;text-align:center;padding-top:17px;margin-top:14px;color:#475569}
+.bottom-text button{border:0;background:transparent;color:var(--azul);font-weight:800;padding:5px;margin-left:7px}
+.welcome-dialog{position:fixed;inset:0;margin:auto;border:0;border-radius:16px;width:min(430px,calc(100vw - 24px));
+  max-height:calc(100dvh - 20px);overflow:auto;padding:0;color:var(--texto);box-shadow:0 20px 60px #07152688}
+.welcome-dialog::backdrop{background:#08182bc0}.welcome-inner{padding:28px;text-align:center}
+.welcome-inner h2{color:var(--azul-escuro);margin:12px 0}.welcome-inner p{line-height:1.5}
+.welcome-icon{width:60px;height:60px;margin:auto;display:grid;place-items:center;background:var(--azul-claro);border-radius:50%;font-size:30px}
+.welcome-note{font-size:.94rem;color:#536579;margin:15px 0 22px}
+@media(max-width:900px){.page{grid-template-columns:1fr;align-items:start;gap:25px;padding:25px 16px 36px}
+ .left{align-items:center;text-align:center;gap:14px}.brand img{width:100px}.hero-title{font-size:clamp(1.7rem,5vw,2.4rem)}
+ .right,.card{margin:auto;max-width:650px;width:100%}}
+@media(max-width:440px){.page{padding:15px 10px 24px}.card{border-radius:14px}.tabs{padding:12px 12px 0}
+ .tab-btn{padding:13px 8px;font-size:1rem}.form-area{padding:19px 16px}.brand img{width:88px}}

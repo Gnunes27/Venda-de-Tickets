@@ -1,0 +1,43 @@
+html,body{max-width:100%;overflow-x:clip}
+*,*::before,*::after{box-sizing:border-box}
+.payment-wrap{width:min(600px,calc(100% - 28px));margin:42px auto 60px}
+.pagamento-unico{border:1px solid #d4d4d4;border-radius:15px;background:#fff;overflow:hidden;box-shadow:0 12px 35px #00000010}
+.pagamento-unico .panel-head{background:#fff;padding:24px 28px 8px;border:0}
+.pagamento-unico .panel-head h1{margin:0;font-size:clamp(23px,3vw,30px);color:#161616}
+.pagamento-unico .panel-body{padding:16px 28px 28px}
+.payment-method{width:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;
+  padding:17px 18px;background:white;color:#181818;border:1px solid #cecece;border-radius:11px;cursor:pointer;text-align:left}
+.payment-method.selected,.payment-method:hover{border-color:#1a1a1a;background:#f3f3f3}
+.method-text{display:flex;flex-wrap:wrap;justify-content:space-between;gap:7px 14px;align-items:center;flex:1;font-size:16px}
+.method-text #available-balance{font-weight:700;color:#333}
+.method-choice{width:20px;height:20px;border-radius:50%;border:2px solid #999;flex:0 0 auto}
+.payment-method.selected .method-choice{border:6px solid #191919}
+.payment-total{border-top:1px solid #dadada;padding:21px 3px 16px;margin-top:12px;display:flex;
+  justify-content:space-between;align-items:center;gap:12px;font-weight:700;color:#171717}
+.payment-total strong{font-size:clamp(23px,3vw,29px)}
+.payment-feedback{margin:0 0 10px;font-size:14px;color:#333;overflow-wrap:anywhere}
+.payment-feedback:empty{display:none}
+#confirm-payment{display:block;background:#111;color:white;border:1px solid #111;border-radius:10px;
+  width:100%;padding:16px;cursor:pointer;font-size:17px;font-weight:750}
+#confirm-payment:disabled{background:#aaa;border-color:#aaa;cursor:not-allowed}
+.back-link{display:block;text-align:center;margin-top:18px;color:#333;text-decoration:underline}
+.topbar{background:#111!important;color:white!important}
+.topbar .nav-button{color:white!important}
+.result-dialog{border:1px solid #bfbfbf;border-radius:16px;max-width:430px;width:calc(100% - 24px);padding:0;color:#222}
+.result-dialog::backdrop{background:#0009}
+.result-body{padding:32px 22px;text-align:center}
+.success-symbol{background:#e9e9e9;color:#111;border-radius:50%;width:52px;height:52px;margin:0 auto 15px;
+  display:grid;place-items:center;font-size:27px;font-weight:800}
+.result-body h2{margin:0 0 10px;color:#111}
+.result-body p{line-height:1.5;color:#555}
+.result-button{display:block;background:#111;color:white;border-radius:10px;text-decoration:none;padding:14px;font-weight:700;margin-top:22px}
+@media(max-width:520px){.payment-wrap{margin:18px auto 35px}.pagamento-unico .panel-head{padding:19px 17px 5px}
+.pagamento-unico .panel-body{padding:12px 17px 20px}.method-text{font-size:14px}}
+
+/* A barra superior também permanece monocromática. */
+body{background:#f4f4f4!important;color:#151515!important}
+.topbar .brand-title{color:#fff!important}
+.topbar .wallet-mini{background:#303030!important;border:1px solid #646464!important;color:#fff!important}
+.topbar .wallet-mini strong,.topbar .wallet-mini small{color:#fff!important}
+.topbar .nav-button{display:inline-block;background:#292929!important;border:1px solid #767676!important;color:#fff!important;text-decoration:none}
+.topbar .nav-button:hover{background:#444!important}
